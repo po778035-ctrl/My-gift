@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>قلب محمد ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Arial',sans-serif;
+  background: radial-gradient(circle at top, #2c5364, #000);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Splash */
+#splash{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+#splash img{width:160px;}
+#splash h1{color:gold;margin-top:10px;}
+
+/* Password screen */
+#passwordScreen{
+  position:fixed;
+  inset:0;
+  background:pink;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  z-index:10000;
+}
+.heart-lock{
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom:10px;
+}
+.heart-top{
+  position:absolute;
+  width: 35px;
+  height: 35px;
+  background:red;
+  border-radius:50% 50% 0 0;
+  top:0;
+  left:22px;
+}
+.heart-bottom{
+  position:absolute;
+  width: 70px;
+  height: 70px;
+  background:red;
+  border-radius:50% 50% 50% 50%;
+  top:20px;
+  left:0;
+  transform: rotate(-45deg);
+  transform-origin: center;
+}
+.inner-heart{
+  position:absolute;
+  width: 20px;
+  height: 20px;
+  background:#ff4444;
+  top:30px;
+  left:30px;
+  border-radius:50% 50% 50% 50%;
+  transform: rotate(-45deg);
+  animation: beat 1s infinite;
+}
+@keyframes beat{
+  0%,100%{transform: rotate(-45deg) scale(1);}
+  50%{transform: rotate(-45deg) scale(1.3);}
+}
+#passwordScreen .title{
+  font-size:20px;
+  margin-bottom:8px;
+  color:#b00040;
+}
+#passwordScreen input{
+  padding:10px;
+  border-radius:12px;
+  border:none;
+  width:180px;
+  text-align:center;
+  font-size:16px;
+  margin-top:12px;
+}
+#passwordScreen button{
+  margin-top:12px;
+  padding:10px 22px;
+  border-radius:20px;
+  border:none;
+  background:gold;
+  font-size:16px;
+  cursor:pointer;
+}
+#passwordScreen button:hover{background:#ffcc33;}
+
+/* UI */
+header{padding:20px;}
+h1{color:gold;font-size:32px;}
+.name{font-size:22px;color:#ffdd99;}
+.card{
+  background:rgba(255,255,255,0.12);
+  border-radius:22px;
+  padding:20px;
+  margin:15px;
+  box-shadow:0 0 20px rgba(255,215,0,0.25);
+}
+button{
+  background:gold;
+  border:none;
+  padding:12px 20px;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:10px;
+}
+button:hover{background:#ffcc33;}
+.floating{animation: float 3s ease-in-out infinite;}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+.moon{width:140px;margin-top:10px;}
+.counter{font-size:22px;color:#7CFCFF;margin-top:10px;}
+footer{font-size:13px;opacity:.7;margin:20px 0;}
+.lanterns{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:-1;
+}
+
+/* نص فوق الفيديو متوهج وناعم */
+.video-label {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #fff;
+  z-index: 2;
+  text-shadow: 0 0 8px #fff, 0 0 12px #ff0000, 0 0 18px #ff4444;
+  background: rgba(255, 0, 0, 0.6);
+  animation: glowPulse 1s infinite;
+}
+@keyframes glowPulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    background: rgba(255, 0, 0, 0.6);
+    text-shadow: 0 0 8px #fff, 0 0 12px #ff0000, 0 0 18px #ff4444;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.2);
+    background: rgba(255, 100, 100, 0.8);
+    text-shadow: 0 0 12px #fff, 0 0 18px #ff4444, 0 0 24px #ff6666;
+  }
+}
+
+.lantern{
+  position:absolute;
+  top:-60px;
+  opacity:.9;
+  animation: fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(120vh);}}
+.pulse{animation:pulse .3s ease;}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <img src="icon.png">
+  <h1>قلب محمد ❤️</h1>
+  <p>جارِ التحميل...</p>
+</div>
+
+<!-- Password screen -->
+<div id="passwordScreen">
+  <div style="font-size:22px; font-weight:bold; color:#b00040; margin-bottom:12px; text-shadow: 1px 1px 2px #fff;">
+    رمضان كريم ياقلب محمد ❤️
+  </div>
+
+  <div class="heart-lock">
+    <div class="heart-top"></div>
+    <div class="heart-bottom"></div>
+    <div class="inner-heart"></div>
+  </div>
+
+  <div style="font-size:20px; margin-top:12px; color:#b00040;">
+    اكتبى كلمه السر ياقلبي ❤
+  </div>
+
+  <input type="text" id="passwordInput" placeholder="كلمة السر">
+  <button onclick="checkPassword()">دخول</button>
+  <p id="wrongMsg" style="color:red;margin-top:10px;"></p>
+</div>
+
+<div class="lanterns" id="lanterns"></div>
+
+<header style="display:none;">
+  <h1>🌙 رمضان كريم</h1>
+  <div class="name">إلى فطومه ❤️</div>
+</header>
+
+<div id="mainContent" style="display:none;">
+
+<!-- الفيديو أول خانة ويشتغل تلقائي -->
+<div class="card" style="position:relative;">
+  <div class="video-label">شغّل الفيديو ياقلبي 🎥</div>
+  <iframe id="ramadanVideo" width="100%" height="220"
+    src="https://www.youtube.com/embed/fukHc0SRYYk?autoplay=1&enablejsapi=1&rel=0"
+    title="YouTube video player" frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<!-- الهديّة الرمضانية -->
+<div class="card">
+  <img class="moon floating" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNzUiIGN5PSI3NSIgcj0iNzAiIGZpbGw9IiNmZmQ3MDAiLz48cGF0aCBkPSJNMTIwIDc1QTEgMSAwIDEgMSA3NSA0MCA1NSA1NSAwIDEgMCAxMjAgNzUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yIi8+PC9zdmc+" />
+  <h2>🎁 هديتك الرمضانية الخاصة</h2>
+  <p class="dua" id="duaText">اللهم بلغنا رمضان لا فاقدين ولا مفقودين 🤲</p>
+  <button onclick="changeDua(this)">دعاء آخر</button>
+</div>
+
+<!-- العد التنازلي -->
+<div class="card">
+  <h3>⏳ العد التنازلي لرمضان القادم</h3>
+  <div class="counter" id="counter">جاري الحساب...</div>
+</div>
+
+<!-- ذكر اليوم -->
+<div class="card">
+  <h3>📿 ذكر اليوم</h3>
+  <p id="zikr">سبحان الله وبحمده، سبحان الله العظيم</p>
+  <button onclick="changeZikr(this)">ذكر آخر</button>
+</div>
+
+<!-- رسالة لفطومة -->
+<div class="card">
+  <h3>💌 رسالة من القلب</h3>
+  <p style="font-size:18px;line-height:1.8;color:#ffd700;">
+    كل سنة وانتى طيبه ياحلى فطومه فى الدنيا ❤️<br>
+    وربنا يخليكي ليا وميحرمنيش منك ياحبيبت قلبى ❤❤
+  </p>
+</div>
+
+<footer>
+  🌙 قلب محمد — صُمّم بحب ❤️
+</footer>
+
+</div>
+
+<script>
+// Splash
+setTimeout(()=>{document.getElementById("splash").style.display="none";},1800);
+
+// Password
+function checkPassword(){
+  const pw = document.getElementById("passwordInput").value;
+  if(pw === "20/12"){
+    document.getElementById("passwordScreen").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+    document.querySelector("header").style.display="block";
+    updateCounter();
+  } else {
+    document.getElementById("wrongMsg").innerText = "كلمة السر خاطئة 😢";
+  }
+}
+
+// Duas
+const duas = [
+"اللهم بلغنا رمضان لا فاقدين ولا مفقودين 🤲",
+"اللهم تقبل منا الصيام والقيام ❤️",
+"اللهم اجعل هذا الشهر بداية خير وسعادة 🌙",
+"اللهم ارزقنا راحة القلب وصفاء النفس ✨",
+"اللهم اجعلنا من عتقائك من النار 🤍"
+];
+function changeDua(btn){
+  btn.classList.add("pulse");
+  setTimeout(()=>btn.classList.remove("pulse"),300);
+  document.getElementById("duaText").innerText = duas[Math.floor(Math.random()*duas.length)];
+}
+
+// Azkar
+const azkar = [
+"سبحان الله وبحمده، سبحان الله العظيم",
+"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد",
+"اللهم صل وسلم على نبينا محمد",
+"أستغفر الله العظيم وأتوب إليه",
+"حسبي الله لا إله إلا هو"
+];
+function changeZikr(btn){
+  btn.classList.add("pulse");
+  setTimeout(()=>btn.classList.remove("pulse"),300);
+  document.getElementById("zikr").innerText = azkar[Math.floor(Math.random()*azkar.length)];
+}
+
+// Countdown
+function updateCounter(){
+  const now = new Date();
+  let year = now.getFullYear();
+  let ramadan = new Date(year, 2, 1);
+  if(now > ramadan){ramadan = new Date(year+1, 2, 1);}
+  const diff = ramadan - now;
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor((diff/(1000*60*60))%24);
+  const mins = Math.floor((diff/(1000*60))%60);
+  document.getElementById("counter").innerText = `${days} يوم ${hours} ساعة ${mins} دقيقة`;
+}
+
+// Lanterns
+const lanternContainer = document.getElementById("lanterns");
+for(let i=0;i<14;i++){
+  const lantern = document.createElement("div");
+  lantern.className = "lantern";
+  lantern.innerHTML = "🏮";
+  lantern.style.left = Math.random()*100 + "vw";
+  lantern.style.animationDuration = (6 + Math.random()*6) + "s";
+  lantern.style.fontSize = (22 + Math.random()*22) + "px";
+  lanternContainer.appendChild(lantern);
+}
+</script>
+
+</body>
+</html>
